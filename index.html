@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduri Livya | Portfolio - Electronics & Networking Engineer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Configuration for custom palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creamLight: '#FFF9D2',
+                        creamDark: '#FFEBCC',
+                        blueLight: '#BFDDF0',
+                        blueDark: '#8CC0EB',
+                        brandSlate: '#1E293B',
+                        brandCharcoal: '#0F172A'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom scrollbar matching palette */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9D2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8CC0EB;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #BFDDF0;
+        }
+        
+        /* Interactive blinking/glowing animations */
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 2px rgba(140, 192, 235, 0.5)); }
+            50% { filter: drop-shadow(0 0 12px rgba(140, 192, 235, 1)); }
+        }
+        .circuit-glow {
+            animation: glow 2s infinite ease-in-out;
+        }
+        
+        @keyframes pulse-led {
+            0%, 100% { background-color: #ef4444; box-shadow: 0 0 4px #ef4444; }
+            50% { background-color: #f87171; box-shadow: 0 0 16px #f87171; }
+        }
+        .led-active {
+            animation: pulse-led 1s infinite ease-in-out;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #FFF9D2 0%, #FFEBCC 50%, #BFDDF0 100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-creamLight via-creamDark to-blueLight text-brandSlate font-sans min-h-screen selection:bg-blueDark selection:text-brandCharcoal overflow-x-hidden">
+
+    <!-- Sticky Glassmorphic Navigation Header -->
+    <nav class="sticky top-0 z-50 bg-white/40 backdrop-blur-md border-b border-white/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Identity -->
+                <div class="flex-shrink-0 flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-xl bg-blueDark flex items-center justify-center text-brandCharcoal font-extrabold text-lg shadow-md border border-white/30">
+                        EL
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-brandCharcoal block leading-none">Eduri Livya</span>
+                        <span class="text-xs font-semibold text-brandSlate/70">Electronics & Networking</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation Menu -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#about" class="text-brandSlate hover:text-brandCharcoal font-medium transition-colors">About</a>
+                    <a href="#skills" class="text-brandSlate hover:text-brandCharcoal font-medium transition-colors">Skills</a>
+                    <a href="#lab" class="text-brandSlate hover:text-brandCharcoal font-medium transition-colors">PCB Virtual Lab</a>
+                    <a href="#cli" class="text-brandSlate hover:text-brandCharcoal font-medium transition-colors">CCNA Terminal</a>
+                    <a href="#education" class="text-brandSlate hover:text-brandCharcoal font-medium transition-colors">Education</a>
+                    <a href="#contact" class="px-4 py-2 bg-blueDark text-brandCharcoal font-semibold rounded-xl hover:bg-blueDark/80 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">Hire Me</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-brandSlate hover:text-brandCharcoal focus:outline-none p-2 rounded-lg bg-white/20 border border-white/30">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile dropdown menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 border-b border-gray-200 shadow-xl px-4 py-4 space-y-3">
+            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-brandSlate hover:bg-creamDark transition-all">About</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-brandSlate hover:bg-creamDark transition-all">Skills</a>
+            <a href="#lab" class="mobile-nav-link block px-3 py-2 rounded-lg text-brandSlate hover:bg-creamDark transition-all">PCB Virtual Lab</a>
+            <a href="#cli" class="mobile-nav-link block px-3 py-2 rounded-lg text-brandSlate hover:bg-creamDark transition-all">CCNA Terminal</a>
+            <a href="#education" class="mobile-nav-link block px-3 py-2 rounded-lg text-brandSlate hover:bg-creamDark transition-all">Education</a>
+            <a href="#contact" class="mobile-nav-link block text-center px-3 py-3 rounded-lg bg-blueDark text-brandCharcoal font-semibold shadow-md">Hire Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero / Intro Section -->
+    <header class="relative overflow-hidden py-16 md:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Text Block -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left z-10">
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-blueLight/50 border border-blueDark/30 text-brandCharcoal text-sm font-semibold tracking-wide">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Ready for Entry-Level Opportunities</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-brandCharcoal tracking-tight leading-tight">
+                    Connecting Hardware with <span class="text-transparent bg-clip-text bg-gradient-to-r from-blueDark via-blue-600 to-brandCharcoal">Networks</span>
+                </h1>
+                <p class="text-lg text-brandSlate/80 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                    Hi, I'm <strong class="text-brandCharcoal">Eduri Livya</strong>, an ECE Graduate specializing in modern PCB prototyping, troubleshooting instrumentation, and CCNA-certified routing and switching systems.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#lab" class="px-6 py-3.5 bg-blueDark hover:bg-blueDark/80 text-brandCharcoal font-bold rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center space-x-2 transform hover:-translate-y-1">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Explore Virtual PCB Lab</span>
+                    </a>
+                    <a href="#contact" class="px-6 py-3.5 bg-white/80 hover:bg-white text-brandSlate font-bold rounded-xl shadow-md border border-gray-200/50 hover:shadow-lg transition-all flex items-center space-x-2 transform hover:-translate-y-1">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contact Me</span>
+                    </a>
+                </div>
+                <!-- Mini Quick Links -->
+                <div class="flex justify-center lg:justify-start items-center space-x-6 pt-6 text-brandSlate/70">
+                    <a href="mailto:edurilivya@gmail.com" class="hover:text-brandCharcoal transition-colors flex items-center space-x-2">
+                        <i class="fa-solid fa-envelope text-lg"></i>
+                        <span class="text-sm font-medium">edurilivya@gmail.com</span>
+                    </a>
+                    <a href="tel:+917893550263" class="hover:text-brandCharcoal transition-colors flex items-center space-x-2">
+                        <i class="fa-solid fa-phone text-lg"></i>
+                        <span class="text-sm font-medium">+91 7893550263</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Interactive Circuit SVG / Visual Panel -->
+            <div class="lg:col-span-5 relative flex justify-center items-center">
+                <!-- Glow rings behind -->
+                <div class="absolute w-72 h-72 rounded-full bg-blueDark/20 blur-3xl -z-10"></div>
+                <div class="absolute w-60 h-60 rounded-full bg-creamDark/30 blur-2xl -z-10"></div>
+                
+                <div class="w-full max-w-sm rounded-2xl bg-white/50 backdrop-blur-md p-6 border border-white/40 shadow-xl space-y-6 transform hover:rotate-1 transition-all">
+                    <div class="flex items-center justify-between border-b border-brandSlate/10 pb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        </div>
+                        <span class="text-xs font-mono text-brandSlate/60">ece-diagnostic.sys</span>
+                    </div>
+                    <!-- Circuit Board Drawing -->
+                    <div class="relative h-48 bg-brandCharcoal rounded-xl p-4 overflow-hidden flex flex-col justify-between border border-white/10 shadow-inner">
+                        <svg class="absolute inset-0 w-full h-full opacity-30 circuit-glow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                            <path d="M10 20 h20 v30 h30 v-10 h20" fill="none" stroke="#8CC0EB" stroke-width="1.5" />
+                            <path d="M90 80 h-30 v-30 h-10 v20 h-30" fill="none" stroke="#FFEBCC" stroke-width="1" />
+                            <circle cx="10" cy="20" r="3" fill="#8CC0EB" />
+                            <circle cx="30" cy="50" r="3" fill="#FFEBCC" />
+                            <circle cx="60" cy="40" r="3" fill="#8CC0EB" />
+                            <circle cx="80" cy="40" r="3" fill="#FFEBCC" />
+                        </svg>
+                        
+                        <div class="z-10 flex justify-between items-start">
+                            <div>
+                                <h4 class="text-xs font-mono text-emerald-400 font-bold">VOLTAGE PROBE</h4>
+                                <span class="text-2xl font-mono text-white tracking-widest" id="live-volts">5.00V</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">STABLE</span>
+                        </div>
+                        <div class="z-10 flex justify-between items-end">
+                            <div>
+                                <p class="text-[10px] font-mono text-white/50">SYSTEM FREQUENCY</p>
+                                <p class="text-xs font-mono text-blueLight font-semibold">12.00 MHz</p>
+                            </div>
+                            <div class="flex space-x-1.5 items-center">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="text-[10px] font-mono text-white/60">SYS_OK</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Career Statement Highlight -->
+                    <div class="space-y-2">
+                        <p class="text-xs font-semibold text-blueDark uppercase tracking-wider">CAREER OBJECTIVE</p>
+                        <p class="text-sm text-brandSlate/90 italic leading-relaxed">
+                            "Motivated and detail-oriented Diploma in ECE graduate seeking an entry-level position to apply acquired technical skills, circuit blueprints layout, and network architecture logic."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About & Strengths Section -->
+    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brandCharcoal">Why Eduri Livya?</h2>
+                <div class="w-16 h-1 bg-blueDark mx-auto rounded-full"></div>
+                <p class="text-brandSlate/80 text-lg">A dynamic ECE diploma holder with immediate implementation-ready capabilities and a multi-disciplinary framework.</p>
+            </div>
+
+            <!-- Strengths and Language Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Rapid Learner & Teamwork -->
+                <div class="p-6 rounded-2xl bg-white/50 border border-white/40 shadow-md space-y-4 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-blueLight flex items-center justify-center text-brandCharcoal text-xl shadow-inner">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brandCharcoal">Rapid Practical Learner</h3>
+                    <p class="text-brandSlate/80 text-sm leading-relaxed">
+                        Features an intuitive practical mindset trained to handle dynamic laboratory spaces, conduct system diagnostic processes, and execute hardware installations promptly.
+                    </p>
+                </div>
+
+                <!-- Collaborative & Relocation Ready -->
+                <div class="p-6 rounded-2xl bg-white/50 border border-white/40 shadow-md space-y-4 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-creamDark flex items-center justify-center text-brandCharcoal text-xl shadow-inner">
+                        <i class="fa-solid fa-people-carry-box"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brandCharcoal">Cooperative & Flexible</h3>
+                    <p class="text-brandSlate/80 text-sm leading-relaxed">
+                        A reliable team player possessing solid communication capabilities. Completely enthusiastic about relocation modules and flexible shift schedules.
+                    </p>
+                </div>
+
+                <!-- Languages Profile -->
+                <div class="p-6 rounded-2xl bg-white/50 border border-white/40 shadow-md space-y-4 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-blueDark flex items-center justify-center text-brandCharcoal text-xl shadow-inner">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brandCharcoal">Languages Known</h3>
+                    <div class="space-y-3 pt-1">
+                        <!-- Telugu -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span>Telugu</span>
+                                <span>Native</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <!-- English -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span>English</span>
+                                <span>Professional</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <!-- Hindi -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span>Hindi</span>
+                                <span>Conversational</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-16 bg-white/30 backdrop-blur-sm border-y border-white/20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brandCharcoal">Technical Matrix</h2>
+                <div class="w-16 h-1 bg-blueDark mx-auto rounded-full"></div>
+                <p class="text-brandSlate/80 text-lg">Detailed proficiency across hardware development interfaces, testing gear, and IT infrastructure.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Category 1: Electronics & Circuitry -->
+                <div class="bg-white/60 rounded-2xl p-6 border border-white/50 shadow-md space-y-6">
+                    <div class="flex items-center space-x-3 border-b border-brandSlate/10 pb-4">
+                        <div class="w-10 h-10 rounded-lg bg-blueLight flex items-center justify-center text-brandCharcoal">
+                            <i class="fa-solid fa-microchip text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-brandCharcoal text-lg">Electronics & Circuitry</h3>
+                            <p class="text-xs text-brandSlate/65">Hardware Design & Assembly</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>PCB Assembly & Prototyping</span>
+                                <span class="text-blueDark font-bold">Advanced</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>Precision Hand Soldering</span>
+                                <span class="text-blueDark font-bold">Excellent</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>Multimeter & Diagnostic Testing</span>
+                                <span class="text-blueDark font-bold">Advanced</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>CRO & Signal Generators</span>
+                                <span class="text-blueDark font-bold">Competent</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Networking & Systems -->
+                <div class="bg-white/60 rounded-2xl p-6 border border-white/50 shadow-md space-y-6">
+                    <div class="flex items-center space-x-3 border-b border-brandSlate/10 pb-4">
+                        <div class="w-10 h-10 rounded-lg bg-creamDark flex items-center justify-center text-brandCharcoal">
+                            <i class="fa-solid fa-network-wired text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-brandCharcoal text-lg">Networking & Systems</h3>
+                            <p class="text-xs text-brandSlate/65">Routing, Switching & Logic</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>LAN Architecture Design</span>
+                                <span class="text-brandCharcoal font-bold">CCNA Track</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-creamDark rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>Packet Routing Protocols</span>
+                                <span class="text-brandCharcoal font-bold">Competent</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-creamDark rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>Subnetting & IP Configuration</span>
+                                <span class="text-brandCharcoal font-bold">Advanced</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-creamDark rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>Hardware Troubleshooting</span>
+                                <span class="text-brandCharcoal font-bold">Excellent</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-creamDark rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Electrical & Software tools -->
+                <div class="bg-white/60 rounded-2xl p-6 border border-white/50 shadow-md space-y-6">
+                    <div class="flex items-center space-x-3 border-b border-brandSlate/10 pb-4">
+                        <div class="w-10 h-10 rounded-lg bg-blueDark flex items-center justify-center text-brandCharcoal">
+                            <i class="fa-solid fa-wrench text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-brandCharcoal text-lg">Electrical & Software</h3>
+                            <p class="text-xs text-brandSlate/65">General Support & Office Suites</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>General Wiring & Repair</span>
+                                <span class="text-blueDark font-bold">Advanced</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>Laboratory Support / Maintenance</span>
+                                <span class="text-blueDark font-bold">Excellent</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>MS Excel & Data Entry</span>
+                                <span class="text-blueDark font-bold">Intermediate</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span>MS Word & Presentations</span>
+                                <span class="text-blueDark font-bold">Proficient</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blueDark rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Project Feature: PCB Virtual Lab -->
+    <section id="lab" class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blueLight text-brandCharcoal text-xs font-bold tracking-wider uppercase">
+                    Interactive Simulation
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brandCharcoal">PCB Design Lab</h2>
+                <div class="w-16 h-1 bg-blueDark mx-auto rounded-full"></div>
+                <p class="text-brandSlate/80 text-lg">Test Eduri Livya's practical skills! Complete the three-step virtual blueprint layout to power up the test board.</p>
+            </div>
+
+            <!-- Simulation Interactive Canvas/Container -->
+            <div class="bg-white/60 border border-white/40 rounded-3xl p-6 sm:p-8 shadow-xl max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- Instruction Panel -->
+                <div class="md:col-span-5 space-y-6">
+                    <h3 class="text-xl font-extrabold text-brandCharcoal">Assembly Console</h3>
+                    
+                    <!-- Progress Bar Tracker -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-brandSlate/75">
+                            <span>Diagnostic Status</span>
+                            <span id="assembly-progress-text">Step 1: Router Layout</span>
+                        </div>
+                        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div id="assembly-progress-bar" class="h-full bg-blueDark rounded-full transition-all duration-500" style="width: 33%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Instructions Display -->
+                    <div id="instruction-card" class="bg-white/95 border border-gray-100 rounded-2xl p-5 shadow-sm space-y-4">
+                        <h4 class="font-bold text-brandCharcoal" id="step-title">1. Map Signal Traces</h4>
+                        <p class="text-sm text-brandSlate/85 leading-relaxed" id="step-desc">
+                            Connect Livya's PCB system pins to establish paths. Click on the flashing connection terminals to draw tracing routes.
+                        </p>
+                    </div>
+
+                    <!-- Console Interactive Controls -->
+                    <div class="flex space-x-3">
+                        <button id="pcb-prev-btn" class="flex-1 py-3 px-4 bg-white/75 hover:bg-white text-brandSlate font-bold rounded-xl border border-gray-200 shadow-sm transition-all text-sm opacity-50 cursor-not-allowed" disabled>
+                            Reset Assembly
+                        </button>
+                        <button id="pcb-next-btn" class="flex-1 py-3 px-4 bg-blueDark hover:bg-blueDark/80 text-brandCharcoal font-bold rounded-xl shadow-md transition-all text-sm flex items-center justify-center space-x-2">
+                            <span>Solder System</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hardware Assembly Visual Arena -->
+                <div class="md:col-span-7 bg-brandCharcoal rounded-2xl p-6 h-80 relative flex items-center justify-center border-2 border-brandSlate/20 shadow-inner overflow-hidden">
+                    <!-- Circuit Grid Backdrop -->
+                    <div class="absolute inset-0 grid grid-cols-6 grid-rows-6 gap-0 opacity-10 pointer-events-none">
+                        <div class="border border-white/50"></div>
+                        <div class="border border-white/50"></div>
+                        <div class="border border-white/50"></div>
+                        <div class="border border-white/50"></div>
+                        <div class="border border-white/50"></div>
+                        <div class="border border-white/50"></div>
+                        <!-- repeat grid visually -->
+                        <div class="border border-white/50"></div>
+                        <div class="border border-white/50"></div>
+                        <div class="border border-white/50"></div>
+                        <div class="border border-white/50"></div>
+                        <div class="border border-white/50"></div>
+                        <div class="border border-white/50"></div>
+                    </div>
+
+                    <!-- Step 1 Layout: Tracing (Active Initially) -->
+                    <div id="pcb-visual-step-1" class="absolute inset-0 flex items-center justify-center p-6">
+                        <div class="relative w-full h-full">
+                            <!-- Trace Nodes -->
+                            <button id="node-a" class="absolute top-1/4 left-1/4 w-8 h-8 rounded-full bg-blueLight flex items-center justify-center text-brandCharcoal font-bold text-xs border-2 border-white shadow-md cursor-pointer hover:scale-110 active:scale-95 transition-all z-10 animate-bounce">A</button>
+                            <button id="node-b" class="absolute bottom-1/4 right-1/4 w-8 h-8 rounded-full bg-blueLight flex items-center justify-center text-brandCharcoal font-bold text-xs border-2 border-white shadow-md cursor-pointer hover:scale-110 active:scale-95 transition-all z-10 animate-bounce">B</button>
+                            
+                            <!-- Trace line (hidden initially, shown on click) -->
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                                <line id="pcb-trace-line" x1="25%" y1="25%" x2="75%" y2="75%" stroke="rgb(140, 192, 235)" stroke-width="4" stroke-dasharray="8" class="hidden transition-all duration-1000" />
+                            </svg>
+                            <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-mono text-white/50 tracking-wider uppercase bg-brandCharcoal/80 px-2 py-1 rounded">Click pins to route</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 Layout: Component Placement (Soldering) -->
+                    <div id="pcb-visual-step-2" class="absolute inset-0 hidden flex-col items-center justify-center space-y-4">
+                        <div class="relative w-48 h-24 bg-emerald-800 rounded-xl border-4 border-emerald-950 flex items-center justify-center shadow-lg">
+                            <span class="absolute top-1 left-2 text-[8px] font-mono text-emerald-400">PCB_REV_1.0</span>
+                            <!-- Resistor Component Outline -->
+                            <div class="w-24 h-6 border-2 border-dashed border-emerald-400/80 rounded flex items-center justify-center transition-all" id="resistor-spot">
+                                <span class="text-[9px] font-mono text-emerald-400/80">R1 PLACEHOLDER</span>
+                            </div>
+                        </div>
+                        <button id="solder-action-btn" class="py-2 px-5 bg-amber-500 hover:bg-amber-600 text-brandCharcoal font-bold rounded-lg shadow-md transition-all text-xs flex items-center space-x-2">
+                            <i class="fa-solid fa-hot-tub-person"></i>
+                            <span>Solder Resistor (R1)</span>
+                        </button>
+                    </div>
+
+                    <!-- Step 3 Layout: Power Verification System -->
+                    <div id="pcb-visual-step-3" class="absolute inset-0 hidden flex-col items-center justify-center space-y-6 p-6">
+                        <div class="flex items-center space-x-4">
+                            <!-- Visual LED indicator -->
+                            <div class="flex flex-col items-center space-y-1">
+                                <span class="text-[9px] font-mono text-white/60">LED1</span>
+                                <div id="led-indicator" class="w-8 h-8 rounded-full bg-red-900 border-2 border-white/20"></div>
+                            </div>
+                            <!-- Digital Multimeter Output Screen -->
+                            <div class="bg-black/80 rounded-lg border border-white/15 px-4 py-2 text-center shadow-inner">
+                                <span class="text-[9px] font-mono text-white/50 block">MULTIMETER DCV</span>
+                                <span id="multimeter-reading" class="text-3xl font-mono text-white tracking-widest">0.00V</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button id="circuit-switch-btn" class="py-2.5 px-6 bg-red-500 hover:bg-red-600 text-white font-bold rounded-xl shadow-md transition-all text-xs uppercase tracking-wider">
+                                Switch On Power
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Project Feature: CCNA Terminal Game -->
+    <section id="cli" class="py-16 bg-brandCharcoal text-slate-100 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold tracking-wider uppercase border border-slate-700">
+                    Routing & Switching Diagnostic Console
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">CCNA Interactive Terminal</h2>
+                <div class="w-16 h-1 bg-blueDark mx-auto rounded-full"></div>
+                <p class="text-slate-400 text-lg">Interact with Eduri Livya's certified routing credentials. Try entering network diagnostic operations in the virtual prompt below.</p>
+            </div>
+
+            <!-- Terminal Window Wrapper -->
+            <div class="max-w-3xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-slate-900/95 font-mono">
+                <!-- Mac-style top handle -->
+                <div class="bg-slate-800 px-4 py-3 flex items-center justify-between border-b border-slate-700">
+                    <div class="flex space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500 block"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500 block"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500 block"></span>
+                    </div>
+                    <span class="text-xs text-slate-400 font-semibold tracking-wide">livya@government-polytechnic-ccna: ~</span>
+                    <div class="w-12"></div>
+                </div>
+
+                <!-- Terminal logs arena -->
+                <div id="terminal-screen" class="p-5 h-80 overflow-y-auto space-y-3 text-sm text-slate-300">
+                    <div>Welcome to Eduri Livya's CCNA Interface Diagnostic System (Ver 1.4).</div>
+                    <div>Type <span class="text-blueDark font-bold">help</span> to view available networking diagnostics.</div>
+                    <br>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-emerald-400 font-bold">livya_sys#</span>
+                        <span class="text-slate-400 animate-pulse">_</span>
+                    </div>
+                </div>
+
+                <!-- Input console box -->
+                <div class="bg-slate-950 px-4 py-3 border-t border-slate-800 flex items-center">
+                    <span class="text-emerald-400 font-bold mr-2 text-sm select-none">livya_sys#</span>
+                    <input type="text" id="terminal-input" class="w-full bg-transparent focus:outline-none text-slate-200 font-mono text-sm" placeholder="Enter routing command here..." autocomplete="off" autofocus>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Milestones & Timelines -->
+    <section id="education" class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brandCharcoal">Academic Credentials & Projects</h2>
+                <div class="w-16 h-1 bg-blueDark mx-auto rounded-full"></div>
+                <p class="text-brandSlate/80 text-lg">A systematic overview of Livya's formal credentials, academic tracks, and hands-on networking training.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <!-- Segment 1: Formal Education Timeline -->
+                <div class="bg-white/50 border border-white/40 rounded-2xl p-6 sm:p-8 shadow-lg space-y-6">
+                    <h3 class="text-2xl font-extrabold text-brandCharcoal flex items-center space-x-2 border-b border-brandSlate/10 pb-4">
+                        <i class="fa-solid fa-graduation-cap text-blueDark"></i>
+                        <span>Education Timeline</span>
+                    </h3>
+
+                    <div class="relative pl-6 border-l-2 border-blueLight/80 space-y-8">
+                        <!-- Diploma Event -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-blueDark border-4 border-white shadow"></span>
+                            <div>
+                                <span class="px-2 py-0.5 rounded-full bg-blueLight/50 border border-blueDark/20 text-brandCharcoal text-xs font-bold uppercase tracking-wider">2020 - 2023</span>
+                                <h4 class="text-lg font-bold text-brandCharcoal mt-2">Diploma in Electronics & Communication (ECE)</h4>
+                                <p class="text-sm font-semibold text-brandSlate/80">Government Polytechnic College</p>
+                                <p class="text-xs text-brandSlate/65 mt-1">Acquired advanced lab frameworks in circuit designs, hardware maintenance diagnostics, logic layouts, and components solder tests.</p>
+                            </div>
+                        </div>
+
+                        <!-- Schooling Event -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-creamDark border-4 border-white shadow"></span>
+                            <div>
+                                <span class="px-2 py-0.5 rounded-full bg-creamDark/50 border border-creamDark/20 text-brandCharcoal text-xs font-bold uppercase tracking-wider">2019</span>
+                                <h4 class="text-lg font-bold text-brandCharcoal mt-2">Board of Secondary Education (Class X)</h4>
+                                <p class="text-sm font-semibold text-brandSlate/80">Sri Sai Ram High School</p>
+                                <p class="text-xs text-brandSlate/65 mt-1">Successfully completed general sciences with high analytical performance modules.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segment 2: Projects & Special Training -->
+                <div class="bg-white/50 border border-white/40 rounded-2xl p-6 sm:p-8 shadow-lg space-y-6">
+                    <h3 class="text-2xl font-extrabold text-brandCharcoal flex items-center space-x-2 border-b border-brandSlate/10 pb-4">
+                        <i class="fa-solid fa-folder-open text-blueDark"></i>
+                        <span>Projects & CCNA Program</span>
+                    </h3>
+
+                    <div class="space-y-6">
+                        <!-- Academic Project -->
+                        <div class="bg-white/85 rounded-xl p-5 border border-gray-100 shadow-sm space-y-3">
+                            <div class="flex items-center space-x-2 text-rose-500">
+                                <i class="fa-solid fa-laptop-code text-lg"></i>
+                                <span class="text-xs font-bold tracking-wider uppercase">Academic Capstone</span>
+                            </div>
+                            <h4 class="font-bold text-brandCharcoal text-lg">Printed Circuit Board (PCB) Design</h4>
+                            <ul class="text-xs text-brandSlate/85 space-y-2 list-disc list-inside">
+                                <li>Led complete design process of physical schematic blueprint layouts.</li>
+                                <li>Successfully designed, soldered, and fully tested prototype circuit assemblies.</li>
+                                <li>Diagnosed micro-shorts and trace failures via signal benches and Multimeter probes.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Special Certification Training -->
+                        <div class="bg-white/85 rounded-xl p-5 border border-gray-100 shadow-sm space-y-3">
+                            <div class="flex items-center space-x-2 text-blue-600">
+                                <i class="fa-solid fa-server text-lg"></i>
+                                <span class="text-xs font-bold tracking-wider uppercase">Advanced Routing Program</span>
+                            </div>
+                            <h4 class="font-bold text-brandCharcoal text-lg">CCNA Cisco Training Module</h4>
+                            <ul class="text-xs text-brandSlate/85 space-y-2 list-disc list-inside">
+                                <li>Configured secure routing layouts, switches, VLAN connections and static loops.</li>
+                                <li>Hands-on diagnostics involving packet loss detection and routing logic pathways.</li>
+                                <li>Trained on bridging local circuit boards with external LAN switch interfaces.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Contact and Action Section -->
+    <section id="contact" class="py-16 bg-white/30 backdrop-blur-sm border-t border-white/20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brandCharcoal">Get in Touch</h2>
+                <div class="w-16 h-1 bg-blueDark mx-auto rounded-full"></div>
+                <p class="text-brandSlate/80 text-lg">Available for immediate opportunities, apprenticeship options, and site roles.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
+                <!-- Info Grid -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="text-2xl font-bold text-brandCharcoal">Contact Profiles</h3>
+                    <p class="text-brandSlate/80 text-sm leading-relaxed">
+                        I am highly responsive to professional emails, direct cellular requests, and are ready for flexible, immediate interviews.
+                    </p>
+
+                    <!-- Profile List Grid -->
+                    <div class="space-y-4">
+                        <!-- Card 1: Email -->
+                        <div class="p-4 bg-white/60 border border-white/50 rounded-xl flex items-center justify-between shadow-sm">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 rounded-lg bg-blueLight flex items-center justify-center text-brandCharcoal">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-brandSlate/60 block">Email Address</span>
+                                    <span class="text-sm font-bold text-brandCharcoal">edurilivya@gmail.com</span>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('edurilivya@gmail.com', 'Email copied!')" class="text-brandSlate/60 hover:text-brandCharcoal focus:outline-none p-2 rounded hover:bg-white/50 transition-colors" title="Copy email address">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 2: Phone -->
+                        <div class="p-4 bg-white/60 border border-white/50 rounded-xl flex items-center justify-between shadow-sm">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 rounded-lg bg-creamDark flex items-center justify-center text-brandCharcoal">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-brandSlate/60 block">Cell Phone</span>
+                                    <span class="text-sm font-bold text-brandCharcoal">+91 7893550263</span>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('+917893550263', 'Phone number copied!')" class="text-brandSlate/60 hover:text-brandCharcoal focus:outline-none p-2 rounded hover:bg-white/50 transition-colors" title="Copy phone number">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 3: Location -->
+                        <div class="p-4 bg-white/60 border border-white/50 rounded-xl flex items-center space-x-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-blueDark flex items-center justify-center text-brandCharcoal">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-brandSlate/60 block">Relocation Status</span>
+                                <span class="text-sm font-bold text-brandCharcoal">India (Enthusiastic to relocate)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Form Panel -->
+                <div class="lg:col-span-7 bg-white/70 border border-white/50 rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label for="form-name" class="text-xs font-bold text-brandCharcoal">Your Name</label>
+                                <input type="text" id="form-name" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 focus:outline-none focus:border-blueDark text-sm transition-colors" placeholder="e.g. John Doe">
+                            </div>
+                            <div class="space-y-1">
+                                <label for="form-email" class="text-xs font-bold text-brandCharcoal">Your Email</label>
+                                <input type="email" id="form-email" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 focus:outline-none focus:border-blueDark text-sm transition-colors" placeholder="e.g. john@company.com">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label for="form-subject" class="text-xs font-bold text-brandCharcoal">Opportunity Type</label>
+                            <select id="form-subject" class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 focus:outline-none focus:border-blueDark text-sm transition-colors">
+                                <option>Entry-Level Electronics Engineer Role</option>
+                                <option>Networking Technician Apprenticeship</option>
+                                <option>Lab Assistant & Equipment Maintenance</option>
+                                <option>General Inquiries</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label for="form-message" class="text-xs font-bold text-brandCharcoal">Message Content</label>
+                            <textarea id="form-message" rows="4" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 focus:outline-none focus:border-blueDark text-sm transition-colors" placeholder="How can we cooperate together?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-blueDark hover:bg-blueDark/80 text-brandCharcoal font-extrabold rounded-xl shadow-md transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Transmit Message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Toast Notification Box -->
+    <div id="toast-message" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 bg-brandCharcoal text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center space-x-3 transition-all duration-300 pointer-events-none border border-slate-700">
+        <div class="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <span id="toast-text" class="text-sm font-semibold tracking-wide">Success Message</span>
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="bg-brandCharcoal text-slate-400 py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center md:text-left">
+                <p class="font-bold text-white text-lg tracking-tight">Eduri Livya</p>
+                <p class="text-xs">Entry-level Professional Portfolio | Electronics & CCNA Routing</p>
+            </div>
+            
+            <p class="text-xs text-center md:text-right">
+                I hereby declare that the details provided above are true and correct to the best of my knowledge and belief.
+                <br>
+                <span class="block mt-2 font-semibold text-slate-300">© 2026 EDURI LIVYA. All Rights Reserved.</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        /* Interactive Nav Bar Toggle Logic */
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        /* Simulated Multimeter dynamic changes */
+        setInterval(() => {
+            const voltsVal = document.getElementById('live-volts');
+            if (voltsVal && document.getElementById('led-indicator') && !document.getElementById('led-indicator').classList.contains('led-active')) {
+                const randomOffset = (Math.random() * 0.08 - 0.04).toFixed(2);
+                const voltage = (5.00 + parseFloat(randomOffset)).toFixed(2);
+                voltsVal.textContent = `${voltage}V`;
+            }
+        }, 1200);
+
+        /* Copy To Clipboard Helper (Using document.execCommand callback fallback) */
+        function copyToClipboard(text, msg) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            showToast(msg);
+        }
+
+        /* Toast Popup Manager */
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        /* Custom Client Side Contact Form submit simulation */
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value;
+            showToast(`Thank you ${name}! Transmitting details to Livya.`);
+            this.reset();
+        });
+
+        /* =========================================
+           Virtual PCB Lab State Engine
+        ========================================= */
+        let currentPcbStep = 1;
+        let traceConnected = false;
+        let resistorSoldered = false;
+        let pcbPowerOn = false;
+
+        const pcbNextBtn = document.getElementById('pcb-next-btn');
+        const pcbPrevBtn = document.getElementById('pcb-prev-btn');
+        const pcbProgressBar = document.getElementById('assembly-progress-bar');
+        const pcbProgressText = document.getElementById('assembly-progress-text');
+        
+        // PCB Interactive Nodes
+        const nodeA = document.getElementById('node-a');
+        const nodeB = document.getElementById('node-b');
+        const traceLine = document.getElementById('pcb-trace-line');
+        
+        // Solder state
+        const solderActionBtn = document.getElementById('solder-action-btn');
+        const resistorSpot = document.getElementById('resistor-spot');
+        
+        // Power Verification
+        const circuitSwitchBtn = document.getElementById('circuit-switch-btn');
+        const ledIndicator = document.getElementById('led-indicator');
+        const multimeterReading = document.getElementById('multimeter-reading');
+
+        // Pin Connections routing action
+        let selectNodeA = false;
+        let selectNodeB = false;
+
+        function checkConnection() {
+            if (selectNodeA && selectNodeB) {
+                traceLine.classList.remove('hidden');
+                traceConnected = true;
+                nodeA.classList.remove('animate-bounce');
+                nodeB.classList.remove('animate-bounce');
+                nodeA.style.backgroundColor = '#8CC0EB';
+                nodeB.style.backgroundColor = '#8CC0EB';
+                showToast("Signals successfully routed! Ready for soldering.");
+            }
+        }
+
+        nodeA.addEventListener('click', () => {
+            selectNodeA = true;
+            nodeA.style.backgroundColor = '#FFEBCC';
+            checkConnection();
+        });
+
+        nodeB.addEventListener('click', () => {
+            selectNodeB = true;
+            nodeB.style.backgroundColor = '#FFEBCC';
+            checkConnection();
+        });
+
+        // Soldering Trigger Click
+        solderActionBtn.addEventListener('click', () => {
+            resistorSpot.innerHTML = `
+                <span class="px-2 py-0.5 bg-amber-600 rounded text-[10px] text-white font-mono flex items-center space-x-1">
+                    <i class="fa-solid fa-bolt text-[8px]"></i>
+                    <span>R1 Resistor</span>
+                </span>
+            `;
+            resistorSpot.classList.remove('border-dashed', 'border-emerald-400/80');
+            resistorSpot.classList.add('border-solid', 'border-amber-500');
+            resistorSoldered = true;
+            showToast("Resistor (R1) securely soldered to board assembly.");
+        });
+
+        // Power Activation Trigger Click
+        circuitSwitchBtn.addEventListener('click', () => {
+            if (!pcbPowerOn) {
+                pcbPowerOn = true;
+                ledIndicator.classList.add('led-active');
+                multimeterReading.textContent = '5.00V';
+                multimeterReading.classList.add('text-emerald-400');
+                circuitSwitchBtn.textContent = 'Switch Off Power';
+                circuitSwitchBtn.classList.remove('bg-red-500', 'hover:bg-red-600');
+                circuitSwitchBtn.classList.add('bg-slate-700', 'hover:bg-slate-600');
+                showToast("System stabilized! 5.00V trace path diagnostics OK.");
+            } else {
+                pcbPowerOn = false;
+                ledIndicator.classList.remove('led-active');
+                multimeterReading.textContent = '0.00V';
+                multimeterReading.classList.remove('text-emerald-400');
+                circuitSwitchBtn.textContent = 'Switch On Power';
+                circuitSwitchBtn.classList.remove('bg-slate-700', 'hover:bg-slate-600');
+                circuitSwitchBtn.classList.add('bg-red-500', 'hover:bg-red-600');
+            }
+        });
+
+        // General Step Flow Controller logic
+        pcbNextBtn.addEventListener('click', () => {
+            if (currentPcbStep === 1) {
+                if (!traceConnected) {
+                    showToast("Please complete pin routing A to B first!");
+                    return;
+                }
+                // Transition to Step 2
+                document.getElementById('pcb-visual-step-1').classList.add('hidden');
+                document.getElementById('pcb-visual-step-2').classList.remove('hidden');
+                
+                document.getElementById('step-title').textContent = "2. Solder Board Components";
+                document.getElementById('step-desc').textContent = "Mount and solder the circuit resistor. Click on the soldering trigger to establish mechanical electrical traces.";
+                
+                pcbProgressBar.style.width = "66%";
+                pcbProgressText.textContent = "Step 2: Component Mount";
+                pcbNextBtn.innerHTML = `<span>Verify Power</span> <i class="fa-solid fa-arrow-right"></i>`;
+                pcbPrevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                pcbPrevBtn.removeAttribute('disabled');
+                currentPcbStep = 2;
+            } else if (currentPcbStep === 2) {
+                if (!resistorSoldered) {
+                    showToast("Please mount and solder the R1 Resistor to continue!");
+                    return;
+                }
+                // Transition to Step 3
+                document.getElementById('pcb-visual-step-2').classList.add('hidden');
+                document.getElementById('pcb-visual-step-3').classList.remove('hidden');
+                
+                document.getElementById('step-title').textContent = "3. Complete Diagnostics";
+                document.getElementById('step-desc').textContent = "Apply electrical voltage across components and measure stable voltage drops. Toggle power state switch.";
+                
+                pcbProgressBar.style.width = "100%";
+                pcbProgressText.textContent = "Step 3: Verification";
+                pcbNextBtn.innerHTML = `<span>Lab Cleared!</span> <i class="fa-solid fa-check"></i>`;
+                currentPcbStep = 3;
+            } else if (currentPcbStep === 3) {
+                if (!pcbPowerOn) {
+                    showToast("Power up the board to complete current laboratory tests!");
+                    return;
+                }
+                showToast("Excellent! Eduri Livya's PCB design cleared validation successfully.");
+            }
+        });
+
+        // Reset Assembly Board
+        pcbPrevBtn.addEventListener('click', () => {
+            // Reset state machine
+            currentPcbStep = 1;
+            traceConnected = false;
+            resistorSoldered = false;
+            pcbPowerOn = false;
+            selectNodeA = false;
+            selectNodeB = false;
+
+            // Elements Reset
+            traceLine.classList.add('hidden');
+            nodeA.classList.add('animate-bounce');
+            nodeB.classList.add('animate-bounce');
+            nodeA.style.backgroundColor = '';
+            nodeB.style.backgroundColor = '';
+            
+            resistorSpot.innerHTML = `<span class="text-[9px] font-mono text-emerald-400/80">R1 PLACEHOLDER</span>`;
+            resistorSpot.classList.remove('border-solid', 'border-amber-500');
+            resistorSpot.classList.add('border-dashed', 'border-emerald-400/80');
+
+            ledIndicator.classList.remove('led-active');
+            multimeterReading.textContent = '0.00V';
+            multimeterReading.classList.remove('text-emerald-400');
+            circuitSwitchBtn.textContent = 'Switch On Power';
+            circuitSwitchBtn.classList.remove('bg-slate-700', 'hover:bg-slate-600');
+            circuitSwitchBtn.classList.add('bg-red-500', 'hover:bg-red-600');
+
+            // View switch
+            document.getElementById('pcb-visual-step-1').classList.remove('hidden');
+            document.getElementById('pcb-visual-step-2').classList.add('hidden');
+            document.getElementById('pcb-visual-step-3').classList.add('hidden');
+
+            document.getElementById('step-title').textContent = "1. Map Signal Traces";
+            document.getElementById('step-desc').textContent = "Connect Livya's PCB system pins to establish paths. Click on the flashing connection terminals to draw tracing routes.";
+
+            pcbProgressBar.style.width = "33%";
+            pcbProgressText.textContent = "Step 1: Router Layout";
+            pcbNextBtn.innerHTML = `<span>Solder System</span> <i class="fa-solid fa-arrow-right"></i>`;
+            
+            pcbPrevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            pcbPrevBtn.setAttribute('disabled', 'true');
+            showToast("PCB Lab Reset Completed.");
+        });
+
+        /* =========================================
+           CCNA Interactive CLI Command Prompt
+        ========================================= */
+        const terminalScreen = document.getElementById('terminal-screen');
+        const terminalInput = document.getElementById('terminal-input');
+
+        const ROUTING_TABLE_OUTPUT = `
+Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+
+Gateway of last resort is 192.168.1.1 to network 0.0.0.0
+
+C    192.168.1.0/24 is directly connected, FastEthernet0/0
+C    10.10.10.0/24 is directly connected, Serial0/1/0
+S*   0.0.0.0/0 [1/0] via 192.168.1.1
+        `;
+
+        const NET_INTERFACES = `
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/0        192.168.1.100   YES manual up                    up      
+Serial0/1/0            10.10.10.1      YES manual up                    up      
+PCB-DiagInterface      172.16.5.1      YES NVRAM  up                    up      
+        `;
+
+        function writeToTerminal(cmdText, isOutput = false) {
+            const block = document.createElement('div');
+            if (isOutput) {
+                block.className = "text-slate-400 whitespace-pre-wrap text-xs pl-2 border-l border-slate-700";
+                block.textContent = cmdText;
+            } else {
+                block.className = "flex items-center space-x-2";
+                block.innerHTML = `<span class="text-emerald-400 font-bold">livya_sys#</span> <span class="text-white">${cmdText}</span>`;
+            }
+            terminalScreen.appendChild(block);
+            terminalScreen.scrollTop = terminalScreen.scrollHeight;
+        }
+
+        terminalInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const command = this.value.trim().toLowerCase();
+                if (command === '') return;
+
+                writeToTerminal(this.value);
+                this.value = '';
+
+                setTimeout(() => {
+                    switch (command) {
+                        case 'help':
+                            writeToTerminal(
+                                "Available diagnostic commands:\n" +
+                                "  ping <ip>      - Perform network diagnostic ICMP requests (try 'ping 192.168.1.100')\n" +
+                                "  show ip route  - Displays current protocol table and static routes\n" +
+                                "  show interface - Diagnostic statistics of active network connections\n" +
+                                "  clear          - Flush terminal logs screen\n" +
+                                "  about          - Overview of Eduri Livya's networking capabilities", 
+                                true
+                            );
+                            break;
+                        case 'show ip route':
+                            writeToTerminal(ROUTING_TABLE_OUTPUT, true);
+                            break;
+                        case 'show interface':
+                        case 'show interfaces':
+                            writeToTerminal(NET_INTERFACES, true);
+                            break;
+                        case 'clear':
+                            terminalScreen.innerHTML = '<div>System console logs cleared. Type <span class="text-blueDark font-bold">help</span> to begin.</div>';
+                            break;
+                        case 'about':
+                            writeToTerminal(
+                                "Eduri Livya CCNA Technical Profile:\n" +
+                                "• Sound skills managing physical LAN architectures, subnets, switches.\n" +
+                                "• Able to implement static & protocol path interfaces (OSPF, RIP, Static).\n" +
+                                "• Focused on building connections between physical ECE hardware and router frameworks.",
+                                true
+                            );
+                            break;
+                        default:
+                            if (command.startsWith('ping ')) {
+                                const target = command.substring(5).trim();
+                                writeToTerminal(
+                                    `Type escape sequence to abort.\n` +
+                                    `Sending 5, 100-byte ICMP Echos to ${target}, timeout is 2 seconds:\n` +
+                                    `!!!!!\n` +
+                                    `Success rate is 100 percent (5/5), round-trip min/avg/max = 1/4/12 ms`,
+                                    true
+                                );
+                            } else {
+                                writeToTerminal(`% Unknown CLI instruction command: "${command}". Type "help" for dynamic menu options.`, true);
+                            }
+                            break;
+                    }
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>
